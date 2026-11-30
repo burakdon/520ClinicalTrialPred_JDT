@@ -52,7 +52,7 @@ We worked up from simple to complex: always predicting the training base rate, t
 | Status | 47,383 / 18,767 / 35,912 | 0.666 | 0.681 | 0.684 [0.678, 0.692] | 0.855 |
 | TOP | 7,046 / 1,215 / 3,155 | 0.719 | 0.720 | 0.724 [0.705, 0.743] | 0.805 |
 
-Both models beat a baseline that just predicts the average success rate (Brier 0.157 vs 0.168 for status, 0 203 vs 0.241 for TOP), but the margins are modest. The models are better at ranking trials as riskier or safer than at calling any single trial's outcome. We expected the more complex models to help more than they did. Gradient boosting with text added at most about 0.02 AUC over logistic regression, so most of the predictive signal seems to sit in a few design and sponsor fields.
+Both models beat a baseline that just predicts the average success rate (Brier 0.157 vs 0.168 for status, 0.203 vs 0.241 for TOP), but the margins are modest. The models are better at ranking trials as riskier or safer than at calling any single trial's outcome. We expected the more complex models to help more than they did. Gradient boosting with text added at most about 0.02 AUC over logistic regression, so most of the predictive signal seems to sit in a few design and sponsor fields.
 
 The leak-check column is a deliberate mistake. We added actual enrollment and site counts, which are only known after a trial runs, and AUC jumped from 0.68 to 0.86. It's an easy mistake to make here, and it makes us skeptical of published numbers that high.
 
@@ -68,7 +68,7 @@ Since our split is by date, the numbers above can't be compared directly with pu
 | II | 1,654 | 0.645 | 0.679 | 0.686 [0.660, 0.711] |
 | III | 1,146 | 0.723 | 0.730 | 0.737 [0.701, 0.770] |
 
-We didn't expect this. A plain logistic regression on registry fields did about as well as HINT (a much more complex deep learning model) in Phase 3 (0.730 vs 0.723), and better in Phases 1 and 2 (0.681 vs 0.576 and 0 679 vs 0.645). One caveat is that we didn't re-run HINT ourselves. Its numbers come from the published version of the paper, which uses the same test sets we did. PR-AUC and F1 show the same pattern. An earlier preprint of the paper reports higher numbers, but on a smaller, earlier version of the dataset, so we compared against the published version.
+We didn't expect this. A plain logistic regression on registry fields did about as well as HINT (a much more complex deep learning model) in Phase 3 (0.730 vs 0.723), and better in Phases 1 and 2 (0.681 vs 0.576 and 0.679 vs 0.645). One caveat is that we didn't re-run HINT ourselves. Its numbers come from the published version of the paper, which uses the same test sets we did. PR-AUC and F1 show the same pattern. An earlier preprint of the paper reports higher numbers, but on a smaller, earlier version of the dataset, so we compared against the published version.
 
 <img src="reports/figures/top_split_vs_hint.png" alt="Our model vs HINT on TOP's split" width="420">
 
