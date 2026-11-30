@@ -1,0 +1,13 @@
+category_original_rules,n,correct_original,correct_current
+benefit,10,9,9
+business,10,10,10
+covid,10,10,10
+design_change,10,9,9
+efficacy,10,9,9
+enrollment,10,7,7
+funding,10,9,9
+logistics,10,9,9
+other,10,1,7
+regulatory,10,9,9
+safety,10,1,9
+ALL,110,83,97

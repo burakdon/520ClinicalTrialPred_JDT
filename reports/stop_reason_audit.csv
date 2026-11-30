@@ -1,0 +1,113 @@
+nctid,overall_status,stop_reason,why_stopped,correct,should_be,checked_by,category_current_rules,correct_current_rules
+NCT03262571,TERMINATED,benefit,Because at the interim analysis the pre-specified stopping boundary for an overwhelming benefit had been crossed.,y,,Claude first pass (please spot-check),benefit,y
+NCT03135860,TERMINATED,benefit,This was an exploratory open-label study and has met its initial objectives,y,,Claude first pass (please spot-check),benefit,y
+NCT04618263,TERMINATED,benefit,Reached biomarker endpoint,y,,Claude first pass (please spot-check),benefit,y
+NCT05307874,TERMINATED,benefit,"The study was terminated based on sponsor decision unrelated to safety or efficacy. The study met the key primary and secondary endpoints, however two patients were receiving treatment at the decision point, preventing protocol-defined completion.",n,business,Claude first pass (please spot-check),benefit,n
+NCT02193074,TERMINATED,benefit,"After a positive interim analysis, the decision was made to terminate the study early to allow for participants to enroll into an open label study",y,,Claude first pass (please spot-check),benefit,y
+NCT02023047,TERMINATED,benefit,Met primary endpoint,y,,Claude first pass (please spot-check),benefit,y
+NCT01172756,TERMINATED,benefit,Recruitment was only stopped after the statistical power of the study was reached and the study objectives could be met despite the premature discontinuation.,y,,Claude first pass (please spot-check),benefit,y
+NCT03892889,TERMINATED,benefit,Study has stopped for having met the primary endpoint.,y,,Claude first pass (please spot-check),benefit,y
+NCT00322296,TERMINATED,benefit,The response rate (5/8) had reached a statistical significant endpoint.,y,,Claude first pass (please spot-check),benefit,y
+NCT05252390,TERMINATED,benefit,The Sponsor has achieved its objectives.,y,,Claude first pass (please spot-check),benefit,y
+NCT00117260,WITHDRAWN,business,Sponsor decision,y,,Claude first pass (please spot-check),business,y
+NCT05655299,TERMINATED,business,Business Decision,y,,Claude first pass (please spot-check),business,y
+NCT03026803,TERMINATED,business,"Due to Sorafenib became first line treatment for HCC, the designed treatment became less competitive. The company Sanofi decided not to continue to support",y,,Claude first pass (please spot-check),business,y
+NCT01103362,TERMINATED,business,administrative reasons,y,,Claude first pass (please spot-check),business,y
+NCT00443573,SUSPENDED,business,Company suspended development of product.,y,,Claude first pass (please spot-check),business,y
+NCT03060980,TERMINATED,business,Decision by Sponsor,y,,Claude first pass (please spot-check),business,y
+NCT00124865,WITHDRAWN,business,Sponsor,y,,Claude first pass (please spot-check),business,y
+NCT05494762,TERMINATED,business,Sponsor decision,y,,Claude first pass (please spot-check),business,y
+NCT06182410,WITHDRAWN,business,Industry sponsor decision,y,,Claude first pass (please spot-check),business,y
+NCT05006794,TERMINATED,business,Sponsor decision to terminate,y,,Claude first pass (please spot-check),business,y
+NCT04377503,TERMINATED,covid,The number of critically ill patients wirh COVID-19 decrease abruptly,y,,Claude first pass (please spot-check),covid,y
+NCT04720742,WITHDRAWN,covid,"Due to the COVID-19 pandemic the financial sponsor of the trial suspended the study funding due to funding limitations and based on various considerations, including the uncertainties of conducting the study in the volatile scenario of this pandemic.",y,,Claude first pass (please spot-check),covid,y
+NCT04363437,TERMINATED,covid,"Stopped due to widespread corticosteroid use in 2020 for COVID infection, which confounds and likely supercedes the effect of colchicine.",y,,Claude first pass (please spot-check),covid,y
+NCT04267679,WITHDRAWN,covid,Stopped due to COVID-19 pandemic.,y,,Claude first pass (please spot-check),covid,y
+NCT03862170,TERMINATED,covid,Covid-19 pandemic,y,,Claude first pass (please spot-check),covid,y
+NCT03795233,TERMINATED,covid,The study was terminated after a covid-related suspension and the unavailability of drug.,y,,Claude first pass (please spot-check),covid,y
+NCT04602507,TERMINATED,covid,Lack of severe COVID-19 cases in the place of study,y,,Claude first pass (please spot-check),covid,y
+NCT03534583,TERMINATED,covid,Terminated due to Covid-19 pandemic related restrictions,y,,Claude first pass (please spot-check),covid,y
+NCT04130282,TERMINATED,covid,Delays caused by Covid-19,y,,Claude first pass (please spot-check),covid,y
+NCT04420364,WITHDRAWN,covid,Decline in COVID cases,y,,Claude first pass (please spot-check),covid,y
+NCT05496192,WITHDRAWN,design_change,Replaced it with another clinical trial,y,,Claude first pass (please spot-check),design_change,y
+NCT07011771,WITHDRAWN,design_change,Per protocol stopping rule was met for a separate trial for a different disease state and different experimental therapy that utilized a similar technology.,n,other,Claude first pass (please spot-check),design_change,n
+NCT02487953,WITHDRAWN,design_change,Study design changed significantly; was submitted as a different protocol.,y,,Claude first pass (please spot-check),design_change,y
+NCT01984255,TERMINATED,design_change,standard of care improved combination treatment of ipilimumab plus nivolumab.,y,,Claude first pass (please spot-check),design_change,y
+NCT03923361,WITHDRAWN,design_change,Change in study design based on phase 1 data collection; patient burden was not feasible,y,,Claude first pass (please spot-check),design_change,y
+NCT06171152,SUSPENDED,design_change,Study pending amendment,y,,Claude first pass (please spot-check),design_change,y
+NCT00156299,TERMINATED,design_change,Replaced by another study,y,,Claude first pass (please spot-check),design_change,y
+NCT04909892,WITHDRAWN,design_change,Replaced by a different protocol.,y,,Claude first pass (please spot-check),design_change,y
+NCT03417921,SUSPENDED,design_change,We opened another study.,y,,Claude first pass (please spot-check),design_change,y
+NCT04081103,TERMINATED,design_change,The study was stopped early (n=35) enabling the data to guide design of the subsequent clinical study.,y,,Claude first pass (please spot-check),design_change,y
+NCT03376139,WITHDRAWN,efficacy,Futility,y,,Claude first pass (please spot-check),efficacy,y
+NCT00006113,TERMINATED,efficacy,Lack of efficacy,y,,Claude first pass (please spot-check),efficacy,y
+NCT03517722,TERMINATED,efficacy,Study terminated early as a result of the outcome of the pre-planned Interim Analysis,y,,Claude first pass (please spot-check),efficacy,y
+NCT02997189,TERMINATED,efficacy,Negative Efficacy Results from the recently completed Phase 3 study 104-201506,y,,Claude first pass (please spot-check),efficacy,y
+NCT03890120,TERMINATED,efficacy,"Following recommendation of the external Data Monitoring Committee, after it reviewed the results of a planned interim futility analysis.",y,,Claude first pass (please spot-check),efficacy,y
+NCT01655823,TERMINATED,efficacy,Interim analysis completed and decided to terminate and proceed to Phase 3 trial.,n,other,Claude first pass (please spot-check),efficacy,n
+NCT02864290,TERMINATED,efficacy,Study was terminated due to lack of efficacy.,y,,Claude first pass (please spot-check),efficacy,y
+NCT05760781,TERMINATED,efficacy,"The preliminary effectiveness data observed at present did not meet the expectations, the benefit of the subjects receiving the experimental drug was limited.",y,,Claude first pass (please spot-check),efficacy,y
+NCT02618499,TERMINATED,efficacy,Futility suggested by DSMC,y,,Claude first pass (please spot-check),efficacy,y
+NCT00451867,TERMINATED,efficacy,The major and primary reason for the study termination is the observed reduced efficacy of CellCept compared to placebo.,y,,Claude first pass (please spot-check),efficacy,y
+NCT00759993,TERMINATED,enrollment,inability to recruit and retain,y,,Claude first pass (please spot-check),enrollment,y
+NCT00977145,TERMINATED,enrollment,"Closed short of the enrollment goal, due to slow enrollment and adequate data to address endpoints",y,,Claude first pass (please spot-check),enrollment,y
+NCT07012330,TERMINATED,enrollment,the number of dropouts and slow recruitment,y,,Claude first pass (please spot-check),enrollment,y
+NCT01336543,WITHDRAWN,enrollment,"Low accrual, small patient population at center.",y,,Claude first pass (please spot-check),enrollment,y
+NCT03838848,TERMINATED,enrollment,"Cohort A,B,C end enrollments. Cohort D and E were considered to have no significant clinical benefit at the SMC meeting and decided to terminate enrollment.",n,efficacy,Claude first pass (please spot-check),enrollment,n
+NCT02212210,TERMINATED,enrollment,PI permanently closed accrual for the study based on FDA warning issued in April 2014. Study is closed,n,regulatory,Claude first pass (please spot-check),enrollment,n
+NCT04541719,WITHDRAWN,enrollment,no participants enrolled,y,,Claude first pass (please spot-check),enrollment,y
+NCT04752696,TERMINATED,enrollment,Sponsor decision based on meeting essential enrollment and obtaining substantial data to support future pancreatic ductal adenocarcinoma (PDAC) trials in a first-line setting.,n,other,Claude first pass (please spot-check),enrollment,n
+NCT04082858,TERMINATED,enrollment,Inadequate recruitment due to COVID-19,y,,Claude first pass (please spot-check),enrollment,y
+NCT05442749,TERMINATED,enrollment,"Study not feasible, patient accrual rate too low.",y,,Claude first pass (please spot-check),enrollment,y
+NCT01530451,TERMINATED,funding,Insufficient funding,y,,Claude first pass (please spot-check),funding,y
+NCT05582707,TERMINATED,funding,Loss of Financial Sponsor,y,,Claude first pass (please spot-check),funding,y
+NCT03834909,WITHDRAWN,funding,Study was not funded,y,,Claude first pass (please spot-check),funding,y
+NCT03497299,WITHDRAWN,funding,lack of funding,y,,Claude first pass (please spot-check),funding,y
+NCT06357858,WITHDRAWN,funding,Funding unavailable,y,,Claude first pass (please spot-check),funding,y
+NCT06841068,WITHDRAWN,funding,lack of funding,y,,Claude first pass (please spot-check),funding,y
+NCT00732745,TERMINATED,funding,Lost funding for Phase II portion of study,y,,Claude first pass (please spot-check),funding,y
+NCT06598332,WITHDRAWN,funding,There is no funding.,y,,Claude first pass (please spot-check),funding,y
+NCT04231279,TERMINATED,funding,Data collection discontinuity and sponsor reallocation of study resources to manufacturing,n,business,Claude first pass (please spot-check),funding,n
+NCT06588660,TERMINATED,funding,Study terminated due to end of funding.,y,,Claude first pass (please spot-check),funding,y
+NCT06810375,TERMINATED,logistics,The IRB for this study has been closed and the PI left the institution.,y,,Claude first pass (please spot-check),logistics,y
+NCT00361088,TERMINATED,logistics,Initial Principal Investigator left Moffitt,y,,Claude first pass (please spot-check),logistics,y
+NCT02699138,WITHDRAWN,logistics,Research fellow left institution,y,,Claude first pass (please spot-check),logistics,y
+NCT05711628,WITHDRAWN,logistics,Other - Protocol moved to Withdrawn,n,other,Claude first pass (please spot-check),logistics,n
+NCT00159016,WITHDRAWN,logistics,the PI is no longer work at Hadassah,y,,Claude first pass (please spot-check),logistics,y
+NCT01907074,TERMINATED,logistics,PI left institution,y,,Claude first pass (please spot-check),logistics,y
+NCT00736450,TERMINATED,logistics,Manufacturer is no longer making the drug.,y,,Claude first pass (please spot-check),logistics,y
+NCT01050933,TERMINATED,logistics,resident left and no one to take over,y,,Claude first pass (please spot-check),logistics,y
+NCT01386710,SUSPENDED,logistics,PI left previous institution study will reopen at new institution.,y,,Claude first pass (please spot-check),logistics,y
+NCT05321251,WITHDRAWN,logistics,Study never commenced due to logistical issues.,y,,Claude first pass (please spot-check),logistics,y
+NCT01278615,TERMINATED,other,Closed Prematurely.,y,,Claude first pass (please spot-check),other,y
+NCT03379233,TERMINATED,other,devices malfunctioned,n,logistics,Claude first pass (please spot-check),logistics,y
+NCT02586610,WITHDRAWN,other,Dr. Rahma decided to run the study through a different group,n,logistics,Claude first pass (please spot-check),other,n
+NCT02927080,TERMINATED,other,Study was discontinued as it did not achieve functional secondary endpoints.,n,efficacy,Claude first pass (please spot-check),efficacy,y
+NCT04612010,WITHDRAWN,other,Hypothesis change,n,design_change,Claude first pass (please spot-check),other,n
+NCT01137877,TERMINATED,other,The control product was recalled.,n,logistics,Claude first pass (please spot-check),logistics,y
+NCT04184518,WITHDRAWN,other,The Cediranib producer laboratory decided to stop the development of this product.,n,business,Claude first pass (please spot-check),business,y
+NCT00816686,TERMINATED,other,Trial was terminated due to the need to re-formulate the study drug.,n,logistics,Claude first pass (please spot-check),logistics,y
+NCT03521479,TERMINATED,other,Study drug out of specification,n,logistics,Claude first pass (please spot-check),logistics,y
+NCT00331890,TERMINATED,other,"With 2078 patients, a statistical stopping boundary has now been crossed",n,benefit (unclear),Claude first pass (please spot-check),other,n
+NCT01856582,TERMINATED,regulatory,"CliniMACS CD34 Reagent System was FDA approved for clinical use; therefore, patients were treated clinically.",n,other,Claude first pass (please spot-check),regulatory,n
+NCT02723942,WITHDRAWN,regulatory,Project terminated due to revision of local regulations,y,,Claude first pass (please spot-check),regulatory,y
+NCT00216762,TERMINATED,regulatory,Full Clinical Hold,y,,Claude first pass (please spot-check),regulatory,y
+NCT02906332,TERMINATED,regulatory,FDA Hold Due to Updated Risks,y,,Claude first pass (please spot-check),regulatory,y
+NCT01522716,TERMINATED,regulatory,New requirements for study approval with the Swedish Medical Products Agency,y,,Claude first pass (please spot-check),regulatory,y
+NCT07457632,WITHDRAWN,regulatory,"The study was terminated due to additional regulatory requirements that could not be completed within the established academic timeline. As a result, continuation of the study was not feasible.",y,,Claude first pass (please spot-check),regulatory,y
+NCT04620473,WITHDRAWN,regulatory,No approval from ethical committee,y,,Claude first pass (please spot-check),regulatory,y
+NCT03697239,WITHDRAWN,regulatory,FDA indicated the same study could not be conducted under multiple INDs,y,,Claude first pass (please spot-check),regulatory,y
+NCT07197034,TERMINATED,regulatory,Due to operational and regulatory considerations.,y,,Claude first pass (please spot-check),regulatory,y
+NCT00303719,TERMINATED,regulatory,IRB Study Closure,y,,Claude first pass (please spot-check),regulatory,y
+NCT00813111,TERMINATED,safety,"Sponsor decision, unrelated to safety",n,business,Claude first pass (please spot-check),business,y
+NCT04493216,TERMINATED,safety,Company decision to stop compound development. The decision is not based on any safety or efficacy concerns. It reflects the company strategy for portfolio progression.,n,business,Claude first pass (please spot-check),business,y
+NCT05217667,TERMINATED,safety,"Business decision, unrelated to safety concerns.",n,business,Claude first pass (please spot-check),business,y
+NCT03737721,TERMINATED,safety,Loss of Pharma Support,n,funding,Claude first pass (please spot-check),funding,y
+NCT01964378,TERMINATED,safety,low accrual made the study no longer feasible/decision not related to safety and efficacy,n,enrollment,Claude first pass (please spot-check),enrollment,y
+NCT05642468,TERMINATED,safety,"Due to Sponsor decision, not due to any safety concerns",n,business,Claude first pass (please spot-check),business,y
+NCT04941404,TERMINATED,safety,This study was closed due to business reasons. Closure was not prompted by any safety or efficacy concerns.,n,business,Claude first pass (please spot-check),business,y
+NCT01442428,WITHDRAWN,safety,"2011 Thailand flooding led to loss of GMP pharmacy, project delays, and further regulatory challenges.",n,logistics,Claude first pass (please spot-check),regulatory,n
+NCT03436420,TERMINATED,safety,Terminated due to lack of efficacy and safety concerns.,y,,Claude first pass (please spot-check),safety,y
+NCT07547436,SUSPENDED,safety,"The pause is for strategic business reasons to facilitate internal portfolio review.
+
+The pause is not due to any concerns with patient safety, with program benefit/risk, or with trial integrity.",n,business,Claude first pass (please spot-check),business,y

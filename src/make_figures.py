@@ -145,5 +145,59 @@ def fig_phase():
     save(fig, "auc_by_phase.png")
 
 
+def fig_top_split():
+    """Our model on TOP's own split vs the published HINT numbers (needs extras.py)."""
+    f = REP / "top_split_by_phase.csv"
+    if not f.exists():
+        return
+    d = pd.read_csv(f)
+    d = d[(d["model"] == "gbm") & (d["features"] == "design+text")].set_index("phase").reindex(["I", "II", "III"])
+    x = np.arange(3)
+    w = 0.36
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.bar(x - (w + 0.03) / 2, d["hint_roc_auc"] - 0.5, bottom=0.5, width=w, color=GRAY, label="HINT (published)")
+    ax.bar(x + (w + 0.03) / 2, d["roc_auc"] - 0.5, bottom=0.5, width=w, color=ORANGE, label="Ours (GBM, design + text)")
+    ax.errorbar(x + (w + 0.03) / 2, d["roc_auc"], yerr=[d["roc_auc"] - d["roc_auc_lo"], d["roc_auc_hi"] - d["roc_auc"]],
+                fmt="none", ecolor=INK2, elinewidth=1, capsize=3)
+    for xi, h, o, hi in zip(x, d["hint_roc_auc"], d["roc_auc"], d["roc_auc_hi"]):
+        ax.text(xi - (w + 0.03) / 2, h + 0.005, f"{h:.2f}", ha="center", color=INK, fontsize=10)
+        ax.text(xi + (w + 0.03) / 2, hi + 0.005, f"{o:.2f}", ha="center", color=INK, fontsize=10)
+    ax.set_xticks(x, ["Phase I", "Phase II", "Phase III"])
+    ax.set_ylim(0.5, max(0.85, d["roc_auc_hi"].max() + 0.05))
+    ax.set_ylabel("Test ROC-AUC on TOP's split")
+    ax.set_title("Same benchmark split as the HINT paper")
+    ax.grid(axis="x", visible=False)
+    ax.tick_params(length=0)
+    ax.legend(loc="upper left", ncol=2)
+    save(fig, "top_split_vs_hint.png")
+
+
+def fig_recalibrated():
+    """Reliability curves before and after Platt scaling on the validation years (needs extras.py)."""
+    f = REP / "calibration_predictions.parquet"
+    if not f.exists():
+        return
+    p = pd.read_parquet(f)
+    c = pd.read_csv(REP / "calibration.csv").set_index(["label", "probabilities"])["brier"]
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 5), layout="constrained")
+    for ax, lab in zip(axes, ["label_status", "label_top"]):
+        d = p[p["label"] == lab]
+        ax.plot([0, 1], [0, 1], color=INK2, linewidth=1, linestyle=(0, (4, 3)))
+        for col, colr, name in [("p_raw", GRAY, "raw"), ("p_cal", COLOR[lab], "recalibrated")]:
+            bins = pd.qcut(d[col], 10, duplicates="drop")
+            g = d.groupby(bins, observed=True).agg(pred=(col, "mean"), obs=("y", "mean"))
+            key = "raw" if col == "p_raw" else "platt_on_valid"
+            ax.plot(g["pred"], g["obs"], color=colr, linewidth=2, marker="o", markersize=6,
+                    markeredgecolor=SURFACE, markeredgewidth=1.5, label=f"{name} (Brier {c[(lab, key)]:.3f})")
+        ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_aspect("equal")
+        ax.set_xlabel("Predicted probability of success (decile mean)")
+        ax.set_title(SHORT[lab])
+        ax.legend(loc="upper left")
+    axes[0].set_ylabel("Observed success rate")
+    fig.suptitle("Recalibrating on the 2011-2013 validation years", x=0.01, ha="left", fontweight="bold", fontsize=13)
+    save(fig, "recalibration.png")
+
+
 if __name__ == "__main__":
     fig_models(); fig_agreement(); fig_calibration(); fig_importance(); fig_phase()
+    fig_top_split(); fig_recalibrated()
