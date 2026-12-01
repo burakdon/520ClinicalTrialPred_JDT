@@ -1,0 +1,4 @@
+group,no_primary_test,primary_p_below_0.05,primary_p_not_below_0.05,All
+"control: completed, TOP success",19,19,2,40
+"disagree: completed, TOP failure",40,5,35,80
+All,59,24,37,120

@@ -46,7 +46,7 @@ def bulk():
     for status in STATUSES:
         out = RAW / f"studies_{status}.jsonl.gz"
         done = RAW / f"studies_{status}.done"
-        if done.exists():
+        if done.exists() and out.exists():
             print(f"{status}: already downloaded, skipping", flush=True)
             continue
         params = {
@@ -57,7 +57,8 @@ def bulk():
             "countTotal": "true",
         }
         n, total = 0, None
-        with gzip.open(out, "wt", encoding="utf-8") as f:
+        partial = out.with_suffix(".tmp")
+        with gzip.open(partial, "wt", encoding="utf-8") as f:
             while True:
                 page = get(params)
                 total = page.get("totalCount", total)
@@ -70,6 +71,7 @@ def bulk():
                     break
                 params["pageToken"] = token
                 params.pop("countTotal", None)
+        partial.replace(out)
         done.write_text(str(n))
 
 
@@ -77,19 +79,40 @@ def by_ids(id_file):
     RAW.mkdir(parents=True, exist_ok=True)
     ids = [x.strip() for x in Path(id_file).read_text().split() if x.strip()]
     out = RAW / "studies_EXTRA_IDS.jsonl.gz"
-    n = 0
-    with gzip.open(out, "wt", encoding="utf-8") as f:
-        for i in range(0, len(ids), 100):
-            page = get({
-                "filter.ids": ",".join(ids[i:i + 100]),
-                "fields": FIELDS,
-                "pageSize": 100,
-            })
-            for s in page["studies"]:
-                f.write(json.dumps(s, separators=(",", ":")) + "\n")
-            n += len(page["studies"])
-            print(f"ids: {n}/{len(ids)}", flush=True)
-    print(f"fetched {n} of {len(ids)} requested ids")
+    if not ids:
+        print("No additional TOP trials to fetch")
+        return
+
+    studies = {}
+    if out.exists():
+        with gzip.open(out, "rt", encoding="utf-8") as f:
+            for line in f:
+                study = json.loads(line)
+                nctid = study["protocolSection"]["identificationModule"]["nctId"]
+                studies[nctid] = study
+
+    requested = sorted(set(ids))
+    fetched = set()
+    for i in range(0, len(requested), 100):
+        page = get({
+            "filter.ids": ",".join(requested[i:i + 100]),
+            "fields": FIELDS,
+            "pageSize": 100,
+        })
+        for study in page.get("studies", []):
+            nctid = study["protocolSection"]["identificationModule"]["nctId"]
+            studies[nctid] = study
+            fetched.add(nctid)
+        print(f"ids: {len(fetched)}/{len(requested)}", flush=True)
+
+    partial = out.with_suffix(".tmp")
+    with gzip.open(partial, "wt", encoding="utf-8") as f:
+        for study in studies.values():
+            f.write(json.dumps(study, separators=(",", ":")) + "\n")
+    partial.replace(out)
+    missing = sorted(set(requested) - fetched)
+    if missing:
+        print(f"Registry did not return {len(missing)} requested IDs: {', '.join(missing)}")
 
 
 if __name__ == "__main__":

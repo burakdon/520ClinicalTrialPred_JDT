@@ -122,21 +122,33 @@ BENEFIT = re.compile(
     re.I,
 )
 REASONS = [
-    ("safety", r"safety|toxicit|adverse|side effect|risk[- ]benefit|benefit[- ]risk|tolerab|death|harm"),
+    ("safety", r"safety|toxicit|adverse|side effect|risk[- ]benefit|benefit[- ]risk|tolerab|death|\bharm"),  # \b: not "pharma"
     ("enrollment", r"enrol|accru|recruit|(no|few|insufficient|lack of|not enough) (eligible )?(patient|subject|participant)|"
                    r"low (number|rate)|patient population"),
     ("efficacy", r"efficacy|futil|ineffective|no (significant )?(benefit|effect|difference)|lack of (response|effect)|"
-                 r"(end ?point|objective).{0,25}\bnot\b|\bnot (meet|met|reach)|interim analysis|dsmb|dmc|data monitoring"),
+                 r"(end ?point|objective).{0,25}\bnot\b|\bnot (meet|met|reach|achieve)|interim analysis|dsmb|dmc|data monitoring"),
     ("covid", r"covid|pandemic|sars-cov"),
-    ("funding", r"fund|financ|budget|grant|money|resource"),
+    ("funding", r"fund|financ|budget|grant|money|resource|loss of .{0,20}support"),
     ("business", r"business|sponsor|strateg|commercial|company|portfolio|corporate|priorit|development (was |has been )?"
-                 r"(discontinu|stopp|halt|terminat)|market|acqui|merg|administrative|management decision"),
+                 r"(discontinu|stopp|halt|terminat)|(stop|discontinu|halt)\w* (the )?development|market|acqui|merg|administrative|"
+                 r"management decision"),
     ("logistics", r"suppl|drug (un)?availab|availability|manufactur|investigator|\bpi\b|staff|personnel|site|"
-                  r"left|relocat|moved|equipment|logistic|expir|shortage|technical"),
+                  r"left|relocat|moved|equipment|logistic|expir|shortage|technical|malfunction|recall|specification|formulat"),
     ("regulatory", r"fda|regulat|irb|ethic|approval|authorit|\bema\b|clinical hold"),
     ("design_change", r"protocol|design|amend|redesign|replaced|new study|another study|superseded|standard of care"),
 ]
 REASONS = [(name, re.compile(rx, re.I)) for name, rx in REASONS]
+
+
+# "Sponsor decision, not due to any safety concerns": a reason that is explicitly
+# ruled out must not decide the category. Found by the hand audit
+# (audit_stop_reasons.py): before this, 9 of 10 sampled "safety" stops were not safety.
+RULED_OUT = re.compile(
+    r"\b(not|unrelated|no|nor|without|neither)\b[^.;]{0,40}?\b(safety|efficacy|toxicit\w*|tolerab\w*)"
+    r"(\s*(,|or|and|/|nor)\s*(any\s+)?(safety|efficacy|toxicit\w*|tolerab\w*))*"
+    r"(\s+(concerns?|reasons?|issues?|findings?|problems?|signals?))?",
+    re.I,
+)
 
 
 def stop_reason(text):
@@ -144,6 +156,7 @@ def stop_reason(text):
         return "none_given"
     if BENEFIT.search(text) and not NEGATION.search(text):
         return "benefit"
+    text = RULED_OUT.sub(" ", text)
     for name, rx in REASONS:
         if rx.search(text):
             return name
