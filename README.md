@@ -68,13 +68,13 @@ Since our split is by date, the numbers above can't be compared directly with pu
 | II | 1,654 | 0.645 | 0.679 | 0.686 [0.660, 0.711] |
 | III | 1,146 | 0.723 | 0.730 | 0.737 [0.701, 0.770] |
 
-We didn't expect this. A plain logistic regression on registry fields did about as well as HINT (a much more complex deep learning model) in Phase 3 (0.730 vs 0.723), and better in Phases 1 and 2 (0.681 vs 0.576 and 0.679 vs 0.645). One caveat is that we didn't re-run HINT ourselves. Its numbers come from the published version of the paper, which uses the same test sets we did. PR-AUC and F1 show the same pattern. An earlier preprint of the paper reports higher numbers, but on a smaller, earlier version of the dataset, so we compared against the published version.
+We didn't expect this. A plain logistic regression on registry fields did about as well as HINT (a much more complex deep learning model) in Phase 3 (0.730 vs 0.723), and better in Phases 1 and 2 (0.681 vs 0.576 and 0.679 vs 0.645). One caveat is that we didn't re-run HINT ourselves. The HINT numbers come from the published paper. Our Phase II and III test sets had 1,654 and 1,146 trials, compared with 1,653 and 1,140 in the paper. Because the test counts differ, the scores provide a descriptive comparison. An earlier preprint of the paper reports higher numbers, but on a smaller, earlier version of the dataset, so we compared against the published version.
 
 <img src="reports/figures/top_split_vs_hint.png" alt="Our model vs HINT on TOP's split" width="420">
 
 ## Calibration
 
-If a model says 70%, about 70% of those trials should succeed. Ours are a bit off. On the test years the status model predicts 85% success on average when the real rate is 79%. We tried Platt scaling fitted on the validation years. It helped the status model (Brier 0.157 to 0.155) but made the TOP model worse (0.203 to 0.209). TOP's success rate rises steadily over time, so a correction learned from 2011-2013 overshoots on 2014-2019. We kept the uncalibrated TOP model.
+If a model says 70%, about 70% of those trials should succeed. Ours are a bit off. On the test years the status model predicts 85% success on average when the real rate is 79%. We tried Platt scaling fitted on the validation years. It helped the status model (Brier 0.157 to 0.155) but made the TOP model worse (0.203 to 0.209). On the 2014–2019 TOP test set, recalibration lowered the mean predicted success rate from 58.6% to 58.1%, while the observed rate was 62.3%. This increased the average underprediction. We kept the uncalibrated TOP model.
 
 ## Checking the labels
 
