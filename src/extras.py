@@ -26,8 +26,8 @@ from train import ROOT, REPORTS, assign_split, bootstrap_auc, fit_gbm, fit_lr, m
 
 TOP = ROOT / "data" / "top"
 
-# HINT's results in Fu et al., Patterns 3(4), 2022, Table 2 (mean of 30 runs), on the same
-# TOP test sets (627 / 1,653 / 1,140 trials). The earlier arXiv v3 reports different, higher
+# HINT's results in Fu et al., Patterns 3(4), 2022, Table 2 (mean of 30 runs), on the published
+# TOP test sets (627 / 1,653 / 1,140 trials). Our extracted counts differ in II and III. The earlier arXiv v3 reports different, higher
 # numbers on a smaller, earlier version of the data, so it is not comparable with these files.
 HINT = {
     "I": {"roc_auc": 0.576, "pr_auc_success": 0.567, "f1": 0.665},

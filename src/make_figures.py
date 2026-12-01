@@ -165,7 +165,7 @@ def fig_top_split():
     ax.set_xticks(x, ["Phase I", "Phase II", "Phase III"])
     ax.set_ylim(0.5, max(0.85, d["roc_auc_hi"].max() + 0.05))
     ax.set_ylabel("Test ROC-AUC on TOP's split")
-    ax.set_title("Same benchmark split as the HINT paper")
+    ax.set_title("TOP split files and published HINT values")
     ax.grid(axis="x", visible=False)
     ax.tick_params(length=0)
     ax.legend(loc="upper left", ncol=2)
