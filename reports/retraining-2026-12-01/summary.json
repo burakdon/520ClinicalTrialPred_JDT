@@ -1,0 +1,14 @@
+{
+  "n_trials_total": 133824,
+  "n_status_labeled_in_split": 102071,
+  "n_top_labeled_in_split": 11416,
+  "n_both_labels": 11272,
+  "label_agreement_rate": 0.7810503903477644,
+  "completed_but_top_failure_rate": 0.2716683795820486,
+  "split_dates": {
+    "min_start": "2000-01-01",
+    "valid_from": "2011-01-01",
+    "test_from": "2014-01-01",
+    "max_start": "2019-12-31"
+  }
+}
