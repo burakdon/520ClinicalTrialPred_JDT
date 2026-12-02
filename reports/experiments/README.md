@@ -24,7 +24,7 @@ Test ROC-AUC, gradient boosting on design features (no text):
 | + drug history | 0.684 | 0.724 |
 | + both | 0.691 | 0.724 |
 | + tuned on validation (40 trials) | 0.694 | 0.732 |
-| + refit on train and validation years | **0.704** [0.698, 0.711] | **0.736** [0.718, 0.754] |
+| + refit on train and validation years | **0.704** [0.698, 0.710] | **0.736** [0.718, 0.754] |
 
 For reference, the presentation's headline models (design + text) score 0.684 [0.678, 0.692] and
 0.724 [0.705, 0.743].
