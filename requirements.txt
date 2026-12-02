@@ -6,3 +6,4 @@ lightgbm>=4.0
 pyarrow
 requests
 matplotlib
+optuna>=4.0        # only for src/experiments.py (tuning); run with 5.0

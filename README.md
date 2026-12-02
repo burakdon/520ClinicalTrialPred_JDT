@@ -19,6 +19,8 @@ python extras.py                    # TOP's own split vs HINT, recalibration
 python audit_labels.py              # label disagreement audit (needs internet)
 python audit_stop_reasons.py        # stop-reason rule audit
 python make_figures.py              # -> reports/figures/
+python experiments.py               # follow-ups: history features, tuning, training window (~20 min)
+python error_analysis.py            # where the main models go wrong -> reports/experiments/
 ```
 
 ## Data
@@ -84,16 +86,34 @@ We started with the trials where the two labels disagree: trials that finished, 
 
 We also checked our own rules for sorting stop reasons into categories by reading 10 stopped trials from each one. Overall the rules were right 83 times out of 110, but the safety category was a mess with only 1 of the 10 was actually a safety stop. Text like "business decision, not related to safety" was being counted as safety because it contains the word, and our pattern for harm was matching inside pharma. After we fixed those and added a few rules, 97 of 110 were right. That number is slightly optimistic since we fixed the rules while looking at the same trials. The safety category shrank from 2,187 trials to 998. No labels changed because stop reasons only affect the 14 trials that stopped early for benefit.
 
+## Follow-up experiments
+
+After the main results we went back and tried the things we had listed as next steps. The full write-up is in [reports/experiments/README.md](reports/experiments/README.md). The main results above were left as they were.
+
+| Gradient boosting, test ROC-AUC | Status | TOP |
+|---|---|---|
+| Main result (design + text) | 0.684 [0.678, 0.692] | 0.724 [0.705, 0.743] |
+| Design + sponsor and drug history, tuned, refit on train and validation years | 0.704 [0.698, 0.710] | 0.736 [0.718, 0.754] |
+
+- **Sponsor track record and drug history.** For each trial we counted the sponsor's and the drug's earlier trials and how many of them had succeeded, using only trials that had finished before the new one started. Sponsor history helped the status model (0.681 to 0.690 on design features). Drug history added very little.
+- **Tuning.** A 40-trial Optuna search on the validation years added 0.003 (status) and 0.008 (TOP).
+- **Training window.** Starting the training data in 2005 or 2007 instead of 2000 changed test AUC by at most 0.003.
+- **Error analysis.** The status model sees enrollment, funding and logistics stops coming, but not business decisions. It does worst on oncology trials (AUC 0.58, against 0.68 elsewhere).
+
+The status gain is real, since the intervals don't overlap. The TOP gain is within noise. Every choice was made on the validation years, but these runs are extra looks at the test years, so small differences should be read with care.
+
 ## What we applied from class
 
-The most important thing we took from class was making the validation match how the model would actually be used. A random split would have given us better numbers, but they wouldn't have meant much. We were also careful about leakage. We checked every feature to make sure it was known when the trial was registered, removed two fields that gave away the year rather than anything about the trial, and kept the leak-check run in our results to show how much a leak can inflate performance. We started with simple baselines before trying anything complex, tuned only on the validation years, and only looked at the test years once. Because the classes are imbalanced and we care about the probabilities themselves, we reported ROC-AUC, PR-AUC, Brier score, calibration curves and bootstrap intervals instead of just accuracy. We used SHAP to see which features the models relied on. Finally, we checked the labels instead of taking them at face value, which is how we found the stop-reason bug.
+The most important thing we took from class was making the validation match how the model would actually be used. A random split would have given us better numbers, but they wouldn't have meant much. We were also careful about leakage. We checked every feature to make sure it was known when the trial was registered, removed two fields that gave away the year rather than anything about the trial, and kept the leak-check run in our results to show how much a leak can inflate performance. We started with simple baselines before trying anything complex, tuned only on the validation years, and only looked at the test years once for the main results. Because the classes are imbalanced and we care about the probabilities themselves, we reported ROC-AUC, PR-AUC, Brier score, calibration curves and bootstrap intervals instead of just accuracy. We used SHAP to see which features the models relied on. Finally, we checked the labels instead of taking them at face value, which is how we found the stop-reason bug.
 
 ## Limits and what we'd do next
 
 - The registry stores each trial's latest version, so fields we treat as design-time (criteria, outcomes,
   arms) may have been edited mid-trial. Fixing that would need the registry's version history.
 - TOP's labels lean on status themselves, so part of what the TOP model learns is still termination risk.
-- The label audit's p < 0.05 rule is rough (it ignores non-inferiority designs), and we did little tuning.
+- The label audit's p < 0.05 rule is rough (it ignores non-inferiority designs).
+- The history features built from TOP labels assume a trial's result was known the day it finished.
+  Results are published later than that, so those features are slightly optimistic.
 
-Next we would add each sponsor's past success rate (from earlier trials only) and drug-level features, and
-handle withdrawn trials, which never enrolled anyone, separately.
+Next we would handle withdrawn trials, which never enrolled anyone, separately, look into why the status
+model does so poorly on oncology trials, and rerun the tuned history model with the text features added.

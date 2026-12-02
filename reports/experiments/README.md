@@ -1,6 +1,6 @@
 # Follow-up experiments (2 Dec 2026)
 
-The five items listed as "next steps" in the main README, run on the same data and the same date split.
+Five follow-ups to the baseline, run on the same data and the same date split.
 Nothing in `reports/` outside this folder was changed, so the numbers in the presentation still stand.
 
 Every choice below was made on the 2011-2013 validation years. Test-year numbers (2014-2019 starts) are
