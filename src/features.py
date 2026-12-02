@@ -99,13 +99,13 @@ def _split_pipe(s):
     return [t for t in s.split("|") if t]
 
 
-def make_preprocessor(scale, use_text, use_leaky=False):
+def make_preprocessor(scale, use_text, use_leaky=False, extra_numeric=()):
     """ColumnTransformer -> sparse matrix.
 
     scale=True  : impute + standardize numerics (for logistic regression)
     scale=False : leave numerics raw with NaN (gradient boosting handles them)
     """
-    numeric = NUMERIC + (LEAKY if use_leaky else [])
+    numeric = NUMERIC + (LEAKY if use_leaky else []) + list(extra_numeric)  # extra_numeric: e.g. history.py columns
     if scale:
         num = Pipeline([("impute", SimpleImputer(strategy="median", add_indicator=True)),
                         ("scale", StandardScaler())])

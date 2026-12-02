@@ -110,6 +110,9 @@ def flatten(s):
         "std_ages": join(elig.get("stdAges", [])),
         "condition_mesh": join(m.get("term") for m in cb.get("meshes", []) + cb.get("ancestors", [])),
         "intervention_mesh": join(m.get("term") for m in ib.get("meshes", []) + ib.get("ancestors", [])),
+        # The drugs themselves, without their parent classes. Not a model feature on its own:
+        # history.py uses it to look up each drug's earlier trials.
+        "drug_mesh": join(m.get("term") for m in ib.get("meshes", [])),
     }
 
 

@@ -1,0 +1,26 @@
+{
+  "label_status": {
+    "learning_rate": 0.012450633921843993,
+    "num_leaves": 66,
+    "min_child_samples": 22,
+    "subsample": 0.8597624230352544,
+    "colsample_bytree": 0.15966534018630935,
+    "reg_lambda": 0.8672994819033598,
+    "reg_alpha": 0.003109915378472071,
+    "trees": 809,
+    "valid_auc": 0.698385396368879,
+    "search_seconds": 275
+  },
+  "label_top": {
+    "learning_rate": 0.019241380592329344,
+    "num_leaves": 29,
+    "min_child_samples": 21,
+    "subsample": 0.8069372827543428,
+    "colsample_bytree": 0.26910416026744394,
+    "reg_lambda": 0.23335443364611033,
+    "reg_alpha": 0.006003056025527098,
+    "trees": 204,
+    "valid_auc": 0.805499527261267,
+    "search_seconds": 30
+  }
+}
