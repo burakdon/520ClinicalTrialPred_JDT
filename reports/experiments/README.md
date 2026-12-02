@@ -21,7 +21,7 @@ Test ROC-AUC, gradient boosting on design features (no text):
 |---|---|---|
 | Baseline (as in the presentation, design only) | 0.681 | 0.720 |
 | + sponsor track record | 0.690 | 0.720 |
-| + drug history | 0.684 | 0.724 |
+| + drug history | 0.683 | 0.724 |
 | + both | 0.691 | 0.724 |
 | + tuned on validation (40 trials) | 0.694 | 0.732 |
 | + refit on train and validation years | **0.704** [0.698, 0.710] | **0.736** [0.718, 0.754] |
