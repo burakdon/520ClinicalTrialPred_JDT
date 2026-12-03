@@ -1,0 +1,9 @@
+# Versions the results were reproduced with (Nov 2026). pandas 3 is untested.
+pandas>=2.2,<3
+numpy>=1.26
+scikit-learn>=1.5
+lightgbm>=4.0
+pyarrow
+requests
+matplotlib
+optuna>=4.0        # only for src/experiments.py (tuning); run with 5.0
