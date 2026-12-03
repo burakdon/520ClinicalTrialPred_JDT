@@ -8,9 +8,9 @@ collected in one place for rehearsal. If you change a line here, change the slid
 | Speaker | Slides | Covers | Target time | Words |
 |---|---|---|---|---|
 | Debshree Chowdhury | 1–5 | The question, the data, and the two labels | 2:30 | 309 |
-| Burak Donbekci | 6–10 | How the models were built, the results, and the follow-up experiments | 3:25 | 433 |
+| Burak Donbekci | 6–10 | How the models were built, the results, and the follow-up experiments | 3:25 | 493 |
 | Hadley McCormack | 11–15 | The benchmark comparison, what the models learned, the checks, and the takeaways | 3:25 | 387 |
-| **Total** | 1–15 | | **9:20** | **1129** |
+| **Total** | 1–15 | | **9:20** | **1189** |
 
 The limit is 10 minutes, so the targets leave about 40 seconds for slide changes and handoffs.
 Handoffs happen at the end of slide 5 (Debshree to Burak) and slide 10 (Burak to Hadley).
@@ -39,25 +39,25 @@ The two labels disagree for 22 percent of trials with both labels. Almost every 
 
 ## Burak Donbekci: slides 6–10 (3:25)
 
-### Slide 6: Pipeline (~35s)
+### Slide 6: Pipeline (~30s)
 
-Here’s the pipeline. We pull the trials from the API and the TOP labels from the benchmark’s GitHub. build_dataset flattens each record into one row and attaches both labels. features.py builds everything a model can see. train.py does the date split and fits the models. extras.py runs the benchmark comparison and calibration, and the two audit scripts check our labels against the source records. Everything is a script you can rerun end to end in about half an hour.
+Thanks, Debshree. Everything we did is a chain of six scripts. We pull about 134,000 trials from the ClinicalTrials.gov API, and the TOP labels from the benchmark’s GitHub. We flatten each trial into one row and attach both labels. Then we build the features, split by date, and train. The last two steps compare us to a published benchmark and audit our labels against the source records. Every number you’ll see comes out of these scripts.
 
-### Slide 7: Split and features (~45s)
+### Slide 7: Split and features (~50s)
 
-We train on starts from 2000 to 2010, tune on 2011 to 2013, and test on 2014 to 2019. This tests performance on later trials. We selected design, sponsor, and text features intended to be available at registration, though the registry export can reflect later edits. We excluded fields like actual enrollment and site counts from the main models. Recent starts can be underrepresented if they are still ongoing, so we end the evaluation window in 2019.
+The split was our most important decision. We train on trials that started from 2000 to 2010, tune on 2011 to 2013, and test on 2014 to 2019. We split by date, never at random, because a random split lets the model learn from later trials by the same sponsors, and nobody using this model would have those. For features the rule was simple: it had to be known on the day the trial was registered. So phase, design, eligibility, sponsor, and the text of the titles and criteria. We left out actual enrollment and site counts, because you only know those afterward. And we dropped trials that started after 2019, because the only ones that have finished are the ones that failed fast.
 
-### Slide 8: Models and evaluation (~40s)
+### Slide 8: Models and evaluation (~35s)
 
-We compare a constant training success rate, logistic regression, and gradient boosting with and without text. We use ROC-AUC for ranking, precision-recall metrics to assess both classes, and Brier score and calibration curves to assess probability quality. The bootstrap intervals describe uncertainty in test ROC-AUC. We tune on validation years and use the held-out years for reporting.
+We built up from simple to complex, so we could see what each step added. First a baseline that always predicts the average success rate. Then logistic regression, then gradient boosting, then boosting with text. We score them on ROC-AUC for ranking, and on Brier score and calibration, because here the probability itself is what a sponsor would use. Every headline number has a bootstrap interval, so we can tell a real gap from noise. And we tuned only on the validation years.
 
-### Slide 9: Results (~45s)
+### Slide 9: Results (~40s)
 
-Here are the test results. Our best model gets 0.68 AUC on the status label and 0.72 on TOP. Both beat the base rate on Brier score, but the margins are modest, so it’s better at ranking trials as riskier or safer than at calling any one trial. We expected the complex models to help more. Boosting and text together added at most about 0.02 over logistic regression. The grey bars are a deliberate leak check. When we add actual enrollment and site counts, which you only know after the trial, AUC jumps to 0.86. That’s why we’re skeptical of published numbers that high.
+Here are the test results. Our best model gets 0.68 AUC on the status label and 0.72 on TOP. Both beat the base rate, but the margins are modest, so the model is better at ranking trials as riskier or safer than at calling any one trial. We expected the complex models to help more. Boosting and text together added at most about 0.02 over logistic regression. The grey bars are a deliberate leak check. When we add actual enrollment and site counts, AUC jumps to 0.86. That’s why we’re skeptical of published numbers that high.
 
-### Slide 10: Follow-up experiments (~40s)
+### Slide 10: Follow-up experiments (~50s)
 
-After the baseline we ran the follow-ups we had planned. We added each sponsor’s track record and each drug’s history, counting only trials that had already finished when the new trial started. Then we tuned the model on the validation years and refit it with those years included. On the status label, AUC moves from 0.68 to 0.70 and the intervals don’t overlap, so that gain is real. On TOP it moves from 0.72 to 0.74, but the intervals overlap, so we don’t claim it. When we looked at the errors, the model sees enrollment and funding stops coming, but not business decisions, and oncology is where it does worst. Hadley will take it from here.
+After the baseline we ran the follow-ups we had planned. We added each sponsor’s track record and each drug’s history, counting only trials that had already finished when the new one started. Then we tuned on the validation years and refit with those years included. On the status label, AUC moves from 0.68 to 0.70 and the intervals don’t overlap, so that gain is real. On TOP it moves from 0.72 to 0.74, but the intervals overlap, so we don’t claim it. And when we looked at the errors, the model sees enrollment and funding stops coming, but not business decisions, and oncology is where it does worst. Hadley will take it from here.
 
 ## Hadley McCormack: slides 11–15 (3:25)
 
