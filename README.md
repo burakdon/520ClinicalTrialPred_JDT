@@ -1,6 +1,6 @@
 # Clinical trial outcome prediction (AIPI 520 Project 2)
 
-Team 1: Debshree Chowdhury, Burak Donbekci, Hadley McCormack
+Debshree Chowdhury, Burak Donbekci, Hadley McCormack
 
 Most drugs that enter clinical trials never reach patients, and a single failed Phase 3 trial can cost hundreds of millions of dollars. We want to see how well you can predict a trial's chance of success from what's known on the day it is registered, before anyone is enrolled. This README documents the repository and explains how to run the code. The human-authored project writeup is submitted separately.
 
